@@ -1,0 +1,21 @@
+name: CI TaskFlow
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validar compose
+        run: docker compose config -q
+      - name: Levantar contenedores
+        run: docker compose up -d
+      - name: Estado de contenedores
+        run: docker compose ps
+      - name: Detener contenedores
+        if: always()
+        run: docker compose down
