@@ -1,0 +1,19 @@
+version: v1.0
+name: CI TaskFlow
+agent:
+  machine:
+    type: f1-standard-2
+    os_image: ubuntu2204
+blocks:
+  - name: Validar y levantar contenedores
+    task:
+      secrets:
+        - name: taskflow-secrets
+      jobs:
+        - name: Docker Compose
+          commands:
+            - checkout
+            - docker compose config -q
+            - docker compose up -d
+            - docker compose ps
+            - docker compose down
