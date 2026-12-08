@@ -12,7 +12,8 @@ blocks:
       jobs:
         - name: Docker Compose
           commands:
-            - checkout
+            - git clone --depth 1 -b main https://github.com/LuisaGomez11/-TaskFlow.git taskflow
+            - cd taskflow
             - docker compose config -q
             - docker compose up -d
             - docker compose ps
